@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Számláló</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="content">
+            <button id="minus" onclick="change(this)">-</button>
+            <div id="szamlalo">0</div>
+            <button id="plus" onclick="change(this)">+</button>
+        </div>
+        <button id="null" onclick="reset()">nullázás</button>
+    </div>
+
+    <script>
+        const szamlaloDiv = document.getElementById("szamlalo");
+        const btnMinus = document.getElementById("minusz");
+        const btnPlus = document.getElementById("plus");
+        let szamlalo = 0;
+
+        function change(domObject){
+            console.log(domObject.textContent);
+            const operator = domObject.textContent;
+            if (operator == "+") szamlalo++;
+            else szamlalo--;
+            szamlaloDiv.textContent = szamlalo;
+            if (szamlalo < 0) szamlaloDiv.style.color = "red";
+            else szamlaloDiv.style.color = "green";
+            if (szamlalo == -5) minus.disabled = true;
+            else minus.disabled = false;
+            if (szamlalo == 5) plus.disabled = true;
+            else plus.disabled = false;
+        }
+
+        function reset(){
+            szamlalo = 0;
+            szamlaloDiv.textContent = szamlalo;
+            minus.disabled = false;
+            plus.disabled = false;
+            szamlaloDiv.style.color = "black";
+        }
+    </script>
+    
+</body>
+</html>
